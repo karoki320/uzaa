@@ -169,15 +169,10 @@ function init() {
     });
   });
 
-  // From the very first visit: open and say hello once, then just wave with a bubble.
+  // Never pops open on its own: visitors see the site first, then a small wave they can tap.
   if (store.get('uzaa_bot_hidden', false) === true) return;
-  if (!store.get('uzaa_auto_visitor', false)) {
-    store.set('uzaa_auto_visitor', true);
-    setTimeout(() => open(true), 1200);
-  } else {
-    setTimeout(() => { bubble.textContent = 'Hi! New to Uzaa? I can help you get started.'; bubble.hidden = false; mood('happy'); }, 1500);
-    setTimeout(() => { bubble.hidden = true; }, 9500);
-  }
+  setTimeout(() => { bubble.textContent = 'Hi! New to Uzaa? I can help you get started.'; bubble.hidden = false; mood('happy'); }, 4000);
+  setTimeout(() => { bubble.hidden = true; }, 12000);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

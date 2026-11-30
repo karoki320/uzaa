@@ -13,7 +13,7 @@ import UzaaAssistant from '@/components/UzaaAssistant';
 // The public landing page has its own copy (public/uzaa-assistant.js) since it is plain HTML.
 
 const APP = ['/pos', '/sales', '/products', '/stock', '/credit', '/reports', '/branches', '/staff', '/settings', '/admin', '/agent', '/security'];
-const HIDE = ['/r/', '/home'];   // customers' e-receipts belong to the shop, not to Uzaa
+const HIDE = ['/r/', '/home', '/book'];   // e-receipts belong to the shop; the book pages sell the book, not Uzaa
 
 export default function AssistantHost() {
   const { loading, session, me, profile, business, branches } = useAuth() || {};
@@ -71,7 +71,7 @@ export default function AssistantHost() {
     if (page?.status === 'signed') auto = { flow: 'afterSign', key: `signed_${page.ref || 'x'}`, open: true, bubble: 'Signed! Tap me for your next steps.' };
     else if (page) auto = { flow: 'agreementHelp', key: `agr_${page.ref || 'x'}`, open: false, bubble: 'Need help signing? I can walk you through it.' };
   } else if (role === 'visitor') {
-    auto = { flow: 'visitor', key: 'visitor', open: true, bubble: 'Hi! New to Uzaa or need help signing in? Tap me.' };
+    auto = { flow: 'visitor', key: 'visitor', open: false, bubble: 'Hi! New to Uzaa or need help signing in? Tap me.' };
   } else if (owner && business && business.status === 'pending') {
     auto = { flow: 'pending', key: `pending_${business.id}`, open: true, bubble: 'Your account is almost ready. Tap me to see what happens next.' };
   } else if (owner && live && progress && !(progress.products > 0 && progress.sales > 0)) {
