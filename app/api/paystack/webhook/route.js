@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { adminClient, serverReady } from '@/lib/server';
 import { signatureOk } from '@/lib/paystack';
 import { settle } from '@/lib/billing';
+import { isBookRef, settleBook } from '@/lib/book';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +21,10 @@ export async function POST(req) {
   if (ev?.event === 'charge.success' && ref.startsWith('UZA-')) {
     const r = await settle(adminClient(), ref);
     // 5xx makes Paystack try again later, which is what we want if Paystack itself was slow to answer.
+    if (r.status === 'pending') return NextResponse.json({ ok: false }, { status: 503 });
+  }
+  if (ev?.event === 'charge.success' && isBookRef(ref)) {
+    const r = await settleBook(adminClient(), ref);
     if (r.status === 'pending') return NextResponse.json({ ok: false }, { status: 503 });
   }
   return NextResponse.json({ ok: true });
