@@ -5,6 +5,7 @@ import { fmtDate, money, num } from '@/lib/util';
 import { post } from '@/lib/api';
 import Modal from '@/components/Modal';
 import { BillingCell, BillingModal } from '@/components/AdminBilling';
+import AdminFollowUp from '@/components/AdminFollowUp';
 import { AGR, OnboardClient, NewAgreement, SendAgreement, AgreementList } from '@/components/AdminAgreements';
 
 export default function Admin() {
@@ -164,7 +165,7 @@ export default function Admin() {
       )}
 
       <div className="admintabs" role="tablist">
-        {[['businesses', `Clients (${rows.length})`], ['agreements', `Agreements${agrs ? ` (${agrs.length})` : ''}`], ['team', 'Sales team']].map(([k, l]) => (
+        {[['businesses', `Clients (${rows.length})`], ['agreements', `Agreements${agrs ? ` (${agrs.length})` : ''}`], ['team', 'Sales team'], ['followup', 'Follow up']].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
@@ -207,6 +208,7 @@ export default function Admin() {
       {bill.err && tab === 'businesses' && <div className="note small">{bill.err}</div>}
 
       {tab === 'team' && <SalesTeam />}
+      {tab === 'followup' && <AdminFollowUp />}
 
       {tab === 'agreements' && (
         <AgreementList rows={agrs} err={agrErr} onSend={(a) => setSend({ agreement: a })}
