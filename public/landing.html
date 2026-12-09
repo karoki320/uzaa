@@ -228,6 +228,23 @@ details p{padding:0 18px;margin:0 0 16px;color:var(--muted)}
 .cta p{color:#C9D8E3}
 .cta .start{background:rgba(243,247,250,.96)}
 .cta .start p{color:var(--ink)}
+/* laptop screens: the whole first screen (headline, card and till) fits without scrolling, like the Claude home page */
+@media(min-width:960px){
+  .hero{padding:26px 0 22px}
+  .hero-grid{align-items:center}
+  .hero-copy .eyebrow{margin-bottom:8px;font-size:12px}
+  .hero h1{font-size:clamp(40px,3.7vw,54px);margin-bottom:10px}
+  .hero-copy .lead{font-size:17px;margin-bottom:18px}
+  .start{padding:18px 20px}
+  .start .btn{min-height:48px}
+  .start .have{margin-top:10px}
+  .start .small{margin-top:8px;font-size:12.5px}
+  .stage-card{padding:18px 18px 8px}
+  .st-cap{min-height:0;margin-top:6px}
+  .st-cap p{font-size:14.5px}
+  .st-cap b{font-size:15px}
+}
+
 section[id]{scroll-margin-top:76px}
 .cta a.wa{color:#fff;font-weight:700}
 footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px solid rgba(255,255,255,.6);margin-top:72px}
@@ -761,6 +778,8 @@ We look forward to seeing you again.<time>14:33</time></div>
   function fit(){
     var w=wrap.clientWidth;mode=w<520?'narrow':'wide';root.setAttribute('data-mode',mode);
     var dw=mode==='wide'?560:360,k=Math.min(w/dw,1.2);
+    // on a laptop keep the till inside the first screen, next to the sign-up card
+    if(innerWidth>=960)k=Math.min(k,Math.max(.55,(Math.min(innerHeight,900)-255)/585));
     stage.style.transform='scale('+k+')';stage.style.left=Math.max(0,(w-dw*k)/2)+'px';wrap.style.height=Math.round(585*k)+'px';
   }
   function num(el,a,b,d){var s=performance.now();(function f(t){var p=Math.min(1,(t-s)/d);el.textContent=fmt(Math.round(a+(b-a)*p));if(p<1)requestAnimationFrame(f)})(s)}
