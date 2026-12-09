@@ -11,7 +11,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Sell in a few taps, print to a Bluetooth printer, and keep selling with no network. From KES 2,500 per quarter.">
-<meta name="theme-color" content="#FCF9F0">
+<meta name="theme-color" content="#D6E1E9">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
@@ -23,92 +23,216 @@
 @font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Plus Jakarta Sans';font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
-:root{--bg:#FCF9F0;--surface:#FFFDF6;--ink:#14181F;--muted:#5B6472;--line:#E9E2D0;--accent:#0B5C87;--tint:#E2F1FB;--r:14px}
+/* same look as the app (Nov 2026 redesign): blue-grey glass, clay tiles, navy hero cards */
+:root{
+  --bg:#C9D6DF;--surface:#F3F7FA;--ink:#1B2B3A;--muted:#3E5163;--line:rgba(27,52,74,.12);--accent:#0B5C87;--navy:#1F3B52;--head:#2B4E68;--r:18px;
+  --glass:linear-gradient(160deg,rgba(255,255,255,.68),rgba(255,255,255,.38));--glass-edge:1px solid rgba(255,255,255,.75);
+  --glass-shadow:0 12px 28px rgba(27,52,74,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  --clay:0 10px 22px rgba(27,52,74,.18),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -6px 14px rgba(27,52,74,.08);
+  --btn-blue:linear-gradient(160deg,#2A8BBE,#0B5C87);--btn-shadow:0 8px 16px rgba(11,92,135,.32),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.18);
+  --navy-bg:linear-gradient(150deg,#2B4E68,#1A3348);--navy-shadow:0 16px 32px rgba(20,40,60,.32),inset 0 1px 0 rgba(255,255,255,.18);
+  --c-teal:linear-gradient(160deg,#B4E1DD,#85C6C1);--c-ice:linear-gradient(160deg,#EAF4FA,#C3DDEC);--c-pale:linear-gradient(160deg,#F4F7FA,#D6E1E9);
+  --c-lav:linear-gradient(160deg,#C4C3EC,#A3A2D8);--c-amber:linear-gradient(160deg,#FFF1D2,#F5CF86);--c-peach:linear-gradient(160deg,#FFE1CF,#F4B892)
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{margin:0;color:var(--ink);background:linear-gradient(180deg,#D6E1E9 0%,#C2D0DB 55%,#B7C6D2 100%);font:400 17px/1.6 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
-h1{font-size:clamp(34px,6vw,56px);font-weight:800}
-h2{font-size:clamp(26px,4vw,38px);font-weight:800}
-h3{font-size:20px;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.12;margin:0 0 12px;letter-spacing:-.025em;color:var(--head)}
+h1{font-size:clamp(38px,5.6vw,62px);font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:800}
 p{margin:0 0 14px}
 .muted{color:var(--muted)}
-.eyebrow{font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:var(--r);font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
-.btn.primary{background:var(--accent);color:#fff}
+.eyebrow{font-weight:800;color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-family:inherit;font-weight:700;font-size:16px;line-height:1;text-decoration:none;cursor:pointer;
+  background:var(--glass);border:var(--glass-edge);box-shadow:0 6px 14px rgba(27,52,74,.12),inset 0 1px 0 #fff;color:#1F4E6E;transition:transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--btn-blue);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:var(--btn-shadow)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:64px 0}
-.panel{background:var(--tint)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+section{padding:72px 0}
+.card{background:var(--glass);border:var(--glass-edge);box-shadow:var(--glass-shadow);border-radius:24px;padding:22px}
+.sec-head{max-width:46em;margin-bottom:26px}
+.sec-head.c{margin-left:auto;margin-right:auto;text-align:center}
 
 /* header */
-header{border-bottom:1px solid var(--line);background:var(--surface)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
-.logo{display:flex;align-items:center;text-decoration:none}
-nav{display:none;gap:22px}
-nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
-@media(min-width:860px){nav{display:flex}}
-header .btn{min-height:48px;padding:0 18px;font-size:15px}
+header{position:sticky;top:0;z-index:20;background:rgba(214,225,233,.86);border-bottom:1px solid rgba(255,255,255,.7);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+nav{display:none;gap:26px;margin-right:auto}
+nav a{color:var(--head);text-decoration:none;font-weight:700;font-size:15px}
+nav a:hover{color:var(--accent)}
+.signin{color:var(--head);font-weight:700;font-size:15px;text-decoration:none;padding:0 6px}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+header .demo-btn{display:none}
+@media(min-width:900px){nav{display:flex}.logo{margin-right:0}header .demo-btn{display:inline-flex}}
 
-/* hero */
-.hero{padding:44px 0 56px}
+/* hero: words and the sign-up card on the left, the till on the right (like the Claude home page) */
+.hero{padding:44px 0 30px}
 .hero-grid{display:grid;gap:36px;align-items:center}
-@media(min-width:900px){.hero-grid{grid-template-columns:1fr 1.1fr}}
-.lead{font-size:19px;color:var(--muted);max-width:34em}
-.facts{display:grid;gap:12px;margin-top:34px;grid-template-columns:1fr 1fr}
+@media(min-width:960px){.hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}}
+.hero-copy{text-align:center;max-width:520px;margin:0 auto}
+.hero-copy .eyebrow{margin-bottom:14px}
+.hero-copy .lead{font-size:19px;color:var(--muted);margin:0 auto 26px;max-width:28em}
+.start{background:var(--glass);border:var(--glass-edge);box-shadow:var(--glass-shadow);border-radius:26px;padding:22px;text-align:center;max-width:440px;margin:0 auto}
+.start .btn{width:100%}
+.gbtn{background:#fff;color:#1B2B3A;border:1px solid rgba(27,52,74,.14);box-shadow:0 6px 14px rgba(27,52,74,.12)}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700;margin:12px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(27,52,74,.16)}
+.start .small{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.start .have{font-size:15px;margin:14px 0 0}
+.start .have a{font-weight:700}
+.start .welcome{display:none}
+.signed .start .welcome{display:block}
+.signed .start .fresh{display:none}
+.welcome h3{margin-bottom:6px}
+.stage-card{position:relative;border-radius:30px;padding:26px 22px 18px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.18));border:var(--glass-edge);box-shadow:var(--glass-shadow);overflow:hidden}
+.stage-card:before{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;height:90%;background:radial-gradient(closest-side,rgba(42,139,190,.28),transparent);pointer-events:none}
+.facts{display:grid;gap:12px;margin-top:36px;grid-template-columns:1fr 1fr}
 @media(min-width:900px){.facts{grid-template-columns:repeat(4,1fr)}}
-.fact{font-weight:700;font-size:15px;line-height:1.35;border-left:3px solid var(--accent);padding-left:12px}
+.fact{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.35;color:var(--head);background:var(--glass);border:var(--glass-edge);border-radius:18px;padding:12px 14px}
+.fact i{flex:none;width:30px;height:30px;border-radius:10px;box-shadow:var(--clay)}
 
 /* steps */
 .grid3{display:grid;gap:16px}
 @media(min-width:800px){.grid3{grid-template-columns:repeat(3,1fr)}}
-.num{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.num{width:46px;height:46px;border-radius:15px;background:var(--btn-blue);box-shadow:var(--btn-shadow);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 
-/* roles table */
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
-th{background:var(--tint);color:var(--accent);font-size:14px}
-tr:last-child td{border-bottom:0}
-
-/* split */
-.split{display:grid;gap:28px;align-items:center}
-@media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+/* feature showcase */
+.show{display:grid;gap:22px}
+@media(min-width:960px){.show{grid-template-columns:330px minmax(0,1fr);gap:30px;align-items:start}}
+.ftabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:0 -4px}
+.ftabs::-webkit-scrollbar{display:none}
+@media(min-width:960px){.ftabs{flex-direction:column;overflow:visible;margin:0;padding:0}}
+.ftab{flex:none;display:flex;gap:12px;align-items:center;text-align:left;border:var(--glass-edge);background:var(--glass);border-radius:18px;padding:10px 14px;font:inherit;color:var(--head);cursor:pointer;min-height:52px;position:relative;overflow:hidden}
+.ftab b{font-size:15px;display:block;line-height:1.25}
+.ftab span{display:none;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.ftab i{flex:none;width:34px;height:34px;border-radius:11px;box-shadow:var(--clay)}
+.ftab.on{background:var(--navy-bg);box-shadow:var(--navy-shadow);border-color:rgba(255,255,255,.12)}
+.ftab.on b{color:#fff}.ftab.on span{color:#C9D8E3}
+.ftab .prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:#7FC3E6}
+.ftab.on.run .prog{animation:prog 7s linear forwards}
+@keyframes prog{to{width:100%}}
+@media(min-width:960px){.ftab{padding:14px 16px}.ftab span{display:block}}
+.fpanes{position:relative}
+.fpane{display:none}
+.fpane.on{display:grid;gap:18px;animation:rise .35s ease both}
+@media(min-width:720px){.fpane.on{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}}
+.fpane h3{font-size:24px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 ul.tick{list-style:none;padding:0;margin:0 0 16px}
-ul.tick li{padding:6px 0 6px 28px;position:relative}
-ul.tick li:before{content:"";position:absolute;left:2px;top:14px;width:12px;height:7px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+ul.tick li{padding:5px 0 5px 28px;position:relative;color:var(--muted)}
+ul.tick li:before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+
+/* app screens used in the showcase: built from the app's own building blocks */
+.screen{border-radius:26px;padding:14px;background:linear-gradient(180deg,#CDD9E2,#B7C6D2);border:6px solid #14222F;box-shadow:0 30px 50px -28px rgba(20,40,60,.7);font-size:13px;line-height:1.35;min-height:380px}
+.sbar{display:flex;justify-content:space-between;align-items:center;margin:-2px 2px 12px;color:var(--head);font-weight:800;font-size:15px}
+.sbar span{font-size:11px;font-weight:700;color:var(--muted)}
+.m-hero{background:var(--navy-bg);box-shadow:var(--navy-shadow);color:#F4F8FB;border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.m-hero .k{font-size:12px;color:#B9CCDA}
+.m-hero .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.m-hero p{margin:4px 0 0;color:#C9D8E3;font-size:12px}
+.m-hero p b{color:#fff}
+.m-hero.amber{background:var(--c-amber);color:#3F2A00;box-shadow:var(--clay)}
+.m-hero.amber .k,.m-hero.amber p{color:#6B4300}
+.splitbar{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:3px;background:rgba(255,255,255,.12);margin-top:10px}
+.splitbar i{display:block;height:100%}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi{border-radius:16px;padding:10px 12px;background:var(--c-pale);box-shadow:var(--clay);border:var(--glass-edge)}
+.kpi .v{font-size:17px;font-weight:800;color:#14222F;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11px;font-weight:700;color:#2A3E50}
+.kpi .s{font-size:10.5px;font-weight:700;color:#0A4F74}
+.kpi.teal{background:var(--c-teal)}.kpi.ice{background:var(--c-ice)}.kpi.lav{background:var(--c-lav)}.kpi.amber{background:var(--c-amber)}.kpi.peach{background:var(--c-peach)}
+.mcard{background:var(--glass);border:var(--glass-edge);box-shadow:var(--glass-shadow);border-radius:18px;padding:12px}
+.mcard h4{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--head);display:flex;justify-content:space-between;align-items:center}
+.mcard h4 small{font-size:10.5px;color:var(--muted);font-weight:700}
+.mcard+.mcard{margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:96px}
+.bars .b{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bars .b i{display:block;width:100%;max-width:26px;border-radius:8px;background:var(--c-ice);box-shadow:var(--clay);transform-origin:bottom}
+.bars .b i.hi{background:var(--btn-blue)}
+.bars .b span{font-size:10px;color:var(--muted);font-weight:700}
+.fpane.on .bars .b i{animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.7)}
+.lr:last-child{border-bottom:0}
+.lr .ic{flex:none;width:32px;height:32px;border-radius:11px;box-shadow:var(--clay);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#1B2B3A}
+.lr .t{flex:1;min-width:0}
+.lr .t b{display:block;font-size:12.5px}
+.lr .t span{display:block;font-size:11px;color:var(--muted)}
+.lr .a{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvl{height:6px;border-radius:999px;background:rgba(27,52,74,.1);overflow:hidden;margin-top:4px}
+.lvl i{display:block;height:100%;border-radius:999px}
+.pill{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:800;color:#1F4E6E;background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff;white-space:nowrap}
+.pill.blue{background:var(--btn-blue);color:#fff;box-shadow:var(--btn-shadow)}
+.pill.wa{background:#25D366;color:#0b2e17}
+.pill.low{background:#FFF1D2;color:#6B4300}.pill.out{background:#FFE1CF;color:#7A2A00}
+.heat{display:grid;grid-template-columns:28px repeat(7,1fr);gap:3px;font-size:9.5px;color:var(--muted);font-weight:700;align-items:center}
+.heat i{display:block;height:15px;border-radius:5px}
+.donut{display:flex;align-items:center;gap:14px}
+.donut .d{flex:none;width:92px;height:92px;border-radius:50%;position:relative;box-shadow:var(--clay)}
+.donut .d:after{content:"";position:absolute;inset:22px;border-radius:50%;background:#E3EBF1;box-shadow:inset 0 2px 4px rgba(27,52,74,.15)}
+.legend{flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.legend div{display:flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none}
+.legend b{margin-left:auto}
+.wa-chat{background:#E9DFD3;border-radius:18px;padding:12px;min-height:330px;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:10px 10px}
+.wa-top{display:flex;align-items:center;gap:8px;background:#075E54;color:#fff;margin:-12px -12px 12px;padding:10px 12px;border-radius:18px 18px 0 0;font-weight:700;font-size:13px}
+.wa-top i{width:28px;height:28px;border-radius:50%;background:var(--c-ice);flex:none}
+.wa-top small{display:block;font-weight:400;opacity:.8;font-size:10.5px}
+.bub{background:#DCF8C6;border-radius:12px 12px 2px 12px;padding:9px 11px;max-width:92%;margin-left:auto;box-shadow:0 1px 1px rgba(0,0,0,.12);font-size:12.5px;white-space:pre-line;color:#111}
+.bub a{color:#027EB5}
+.bub time{display:block;text-align:right;font-size:10px;color:#667;margin-top:4px}
+.cash{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+
+/* also included */
+.inc{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.inc{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.inc{grid-template-columns:repeat(3,1fr)}}
+.inc div{display:flex;gap:12px;align-items:flex-start;background:var(--glass);border:var(--glass-edge);border-radius:20px;padding:16px}
+.inc i{flex:none;width:36px;height:36px;border-radius:12px;box-shadow:var(--clay)}
+.inc b{display:block;color:var(--head);font-size:16px;margin-bottom:2px}
+.inc p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
 
 /* pricing */
 .plans{display:grid;gap:16px}
 @media(min-width:860px){.plans{grid-template-columns:1fr 1fr}}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
-.plan.best{border:2px solid var(--accent)}
-.tag{display:inline-block;align-self:flex-start;background:var(--tint);color:var(--accent);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
-.price{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.plan{background:var(--glass);border:var(--glass-edge);box-shadow:var(--glass-shadow);border-radius:26px;padding:26px;display:flex;flex-direction:column}
+.plan.best{background:var(--navy-bg);box-shadow:var(--navy-shadow);color:#E6EEF5}
+.plan.best h3,.plan.best .price{color:#fff}.plan.best .muted,.plan.best ul.tick li,.plan.best .price small{color:#C9D8E3}
+.plan.best ul.tick li:before{border-color:#7FC3E6}
+.tag{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.75);color:var(--accent);font-weight:800;font-size:12px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.price{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--head)}
 .price small{font-size:16px;font-weight:400;color:var(--muted);letter-spacing:0}
 .plan .btn{margin-top:auto}
 .addons{display:grid;gap:16px;margin-top:16px}
 @media(min-width:860px){.addons{grid-template-columns:1fr 1fr}}
 
 /* faq */
-details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px}
-summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:52px;list-style-position:inside}
+details{background:var(--glass);border:var(--glass-edge);border-radius:18px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:52px;list-style-position:inside;color:var(--head)}
 details p{padding:0 18px;margin:0 0 16px;color:var(--muted)}
 
+/* live demo mount (its own styles load with it) */
 .dm-mount{min-height:680px}
-.dm-ph{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:40px 20px;text-align:center}
+.dm-ph{background:var(--glass);border:var(--glass-edge);border-radius:24px;padding:40px 20px;text-align:center}
 .dm-ph p{color:var(--muted);margin:0 0 16px}
-.sep{border-top:1px solid var(--line)}
-.cta{background:var(--accent);color:#fff;border-radius:var(--r);padding:40px 24px;text-align:center}
+
+/* closing call to action */
+.cta{background:var(--navy-bg);box-shadow:var(--navy-shadow);color:#E6EEF5;border-radius:32px;padding:44px 24px;display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.cta{grid-template-columns:1fr 420px;padding:52px 48px}}
 .cta h2{color:#fff}
-.cta .btn{background:#fff;color:var(--accent);border-color:#fff}
-.cta .btn.ghost{background:transparent;color:#fff}
-footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);margin-top:64px}
-/* sale story */
+.cta p{color:#C9D8E3}
+.cta .start{background:rgba(243,247,250,.96)}
+.cta .start p{color:var(--ink)}
+section[id]{scroll-margin-top:76px}
+.cta a.wa{color:#fff;font-weight:700}
+footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px solid rgba(255,255,255,.6);margin-top:72px}
+
+/* the sale story (tablet, printer, owner's phone) in the new look */
 .story{position:relative;width:100%}
 .st-wrap{position:relative;width:100%;overflow:hidden}
 .st-stage{position:absolute;left:0;top:0;width:560px;height:585px;transform-origin:0 0;transition:opacity .3s}
@@ -116,33 +240,36 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 .st-stage.fade{opacity:0}
 .st-grp{position:absolute;left:0;top:0;width:360px;height:585px;transition:opacity .5s}
 .st-grp.out{opacity:0}
-.st-tablet{position:absolute;left:0;top:0;width:360px;height:268px;background:#14181F;border-radius:24px;padding:9px;box-shadow:0 22px 30px -20px rgba(20,24,31,.55)}
-.st-scr{position:relative;background:var(--bg);border-radius:16px;height:100%;overflow:hidden;display:flex;flex-direction:column;font-size:12px;line-height:1.3}
-.st-bar{display:flex;gap:8px;align-items:baseline;padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.st-tablet{position:absolute;left:0;top:0;width:360px;height:268px;background:#14222F;border-radius:26px;padding:9px;box-shadow:0 24px 34px -20px rgba(20,40,60,.6)}
+.st-scr{position:relative;background:linear-gradient(180deg,#CDD9E2,#B7C6D2);border-radius:18px;height:100%;overflow:hidden;display:flex;flex-direction:column;font-size:12px;line-height:1.3}
+.st-bar{display:flex;gap:8px;align-items:baseline;padding:6px 10px;background:rgba(214,225,233,.9);border-bottom:1px solid rgba(255,255,255,.7)}
 .st-bar b{color:var(--accent);font-size:14px;font-weight:800;letter-spacing:-.02em}
-.st-bar span{color:var(--muted);font-size:10px}
-.st-body{flex:1;display:grid;grid-template-columns:1fr 168px;gap:8px;padding:8px;min-height:0}
-.st-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
-.st-tile{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11px;font-weight:700;line-height:1.2;transition:background .2s,border-color .2s}
-.st-tile i{display:block;font-style:normal;color:var(--accent);font-weight:800;font-size:12px;margin-top:2px}
-.st-tile.hit{background:var(--tint);border-color:var(--accent)}
-.st-cart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;min-height:0}
-.st-cart h4{margin:0 0 4px;font-size:11px;font-weight:800}
+.st-bar span{color:var(--muted);font-size:10px;font-weight:700}
+.st-body{flex:1;display:grid;grid-template-columns:1fr 168px;grid-template-rows:minmax(0,1fr);gap:8px;padding:8px;min-height:0}
+.st-tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;min-height:0}
+.st-tile{position:relative;display:block;background:var(--c-pale);border:var(--glass-edge);box-shadow:0 5px 10px rgba(27,52,74,.16),inset 0 1px 0 rgba(255,255,255,.65);border-radius:12px;padding:5px 6px;font-size:10px;font-weight:700;line-height:1.12;color:#1B2B3A;transition:transform .15s,box-shadow .2s;min-height:0;overflow:hidden}
+.st-tile u{display:flex;text-decoration:none;width:16px;height:16px;border-radius:5px;align-items:center;justify-content:center;font-size:7.5px;font-weight:800;margin-bottom:2px;box-shadow:0 3px 6px rgba(27,52,74,.18),inset 0 1px 0 rgba(255,255,255,.6)}
+.st-tile i{display:block;font-style:normal;color:var(--accent);font-weight:800;font-size:10.5px;margin-top:2px;white-space:nowrap}
+.st-tile i em{position:absolute;top:6px;right:5px;font-style:normal;font-size:7.5px;font-weight:800;color:#2A3E50;background:rgba(255,255,255,.8);border-radius:999px;padding:1px 5px}
+.st-tile i em.lo{background:#FFF1D2;color:#6B4300}
+.st-tile.hit{transform:scale(.96);box-shadow:0 0 0 2px #2A8BBE,0 5px 10px rgba(27,52,74,.16)}
+.st-cart{background:#EEF3F7;border:var(--glass-edge);border-radius:14px;padding:7px 8px;display:flex;flex-direction:column;min-height:0;box-shadow:0 6px 14px rgba(27,52,74,.14)}
+.st-cart h4{margin:0 0 4px;font-size:11px;font-weight:800;color:var(--head)}
 .st-lines{flex:1;overflow:hidden;font-size:10.5px}
-.st-line{display:flex;justify-content:space-between;gap:4px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.st-line{display:flex;justify-content:space-between;gap:4px;padding:2px 0;border-bottom:1px solid rgba(27,52,74,.08)}
 .st-line.new{animation:stIn .35s ease-out}
 .st-empty{color:var(--muted);font-size:10.5px}
 @keyframes stIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .st-pay{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:5px 0}
-.st-pay span{border:1px solid var(--line);border-radius:6px;font-size:9.5px;text-align:center;padding:3px 0;font-weight:700;transition:background .2s}
-.st-pay span.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.st-total{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:4px}
-.st-charge{background:var(--accent);color:#fff;border-radius:8px;text-align:center;font-weight:800;font-size:12px;padding:6px 0;transition:transform .12s}
+.st-pay span{background:rgba(255,255,255,.8);border-radius:999px;font-size:9px;text-align:center;padding:3px 0;font-weight:800;color:#1F4E6E;transition:background .2s}
+.st-pay span.on{background:var(--btn-blue);color:#fff;box-shadow:0 3px 6px rgba(11,92,135,.35)}
+.st-total{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:4px;color:#14222F}
+.st-charge{background:var(--btn-blue);color:#fff;border-radius:999px;text-align:center;font-weight:800;font-size:12px;padding:6px 0;transition:transform .12s;box-shadow:0 4px 8px rgba(11,92,135,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 .st-charge.press{transform:scale(.93)}
-.st-done{position:absolute;inset:0;background:rgba(255,253,246,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none}
+.st-done{position:absolute;inset:0;background:rgba(238,243,247,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:var(--head);opacity:0;transition:opacity .25s;pointer-events:none}
 .st-done.on{opacity:1}
-.st-done s{display:block;width:44px;height:44px;border-radius:50%;background:var(--accent);position:relative;text-decoration:none}
-.st-done s:after{content:"";position:absolute;left:14px;top:12px;width:16px;height:9px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg)}
+.st-done s{display:block;width:46px;height:46px;border-radius:50%;background:var(--btn-blue);box-shadow:var(--btn-shadow);position:relative;text-decoration:none}
+.st-done s:after{content:"";position:absolute;left:15px;top:13px;width:16px;height:9px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg)}
 .st-printer{position:absolute;left:50px;top:286px;width:260px;height:74px;background:linear-gradient(#3C4552,#2A303A);border-radius:16px 16px 10px 10px;box-shadow:0 16px 22px -16px rgba(20,24,31,.6);z-index:3;color:#9aa3b2;font-size:10px;font-weight:700;letter-spacing:.04em;padding:12px 16px}
 .st-printer:after{content:"";position:absolute;left:36px;right:36px;bottom:9px;height:6px;border-radius:3px;background:#0b0e13}
 .st-led{position:absolute;right:16px;top:14px;width:10px;height:10px;border-radius:50%;background:#6b7280;transition:background .2s,box-shadow .2s}
@@ -155,65 +282,61 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 .st-rc hr{border:0;border-top:1px dashed #8a8f98;margin:4px 0}
 .st-rc .t{font-weight:700;font-size:11px}
 .st-pw.gone{opacity:0;transition:opacity .4s}
-.st-dim{position:absolute;left:0;top:0;width:360px;height:585px;background:rgba(252,249,240,.78);opacity:0;transition:opacity .4s;z-index:5;pointer-events:none}
+.st-dim{position:absolute;left:0;top:0;width:360px;height:585px;background:rgba(214,225,233,.78);opacity:0;transition:opacity .4s;z-index:5;pointer-events:none}
 .st-dim.on{opacity:1}
 .st-show{position:absolute;left:105px;top:120px;width:150px;z-index:6;transform:scale(.55) translateY(160px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .35s;filter:drop-shadow(0 14px 18px rgba(20,24,31,.28))}
 .st-show.on{transform:scale(1.4);opacity:1}
 .st-show .st-rc{transform:none}
-.st-phone{position:absolute;left:376px;top:70px;width:184px;height:384px;background:#14181F;border-radius:30px;padding:8px;box-shadow:0 22px 30px -20px rgba(20,24,31,.55);transition:opacity .5s,transform .5s}
+.st-phone{position:absolute;left:376px;top:60px;width:184px;height:394px;background:#14222F;border-radius:32px;padding:8px;box-shadow:0 24px 34px -20px rgba(20,40,60,.6);transition:opacity .5s,transform .5s}
 .story[data-mode=narrow] .st-phone{left:88px;top:40px;opacity:0;transform:scale(.94)}
 .story[data-mode=narrow] .st-phone.in{opacity:1;transform:none}
-.st-ps{position:relative;height:100%;background:var(--bg);border-radius:23px;overflow:hidden;padding:14px 12px 10px;font-size:11px;line-height:1.3}
-.st-ph{display:flex;justify-content:space-between;align-items:baseline}
+.st-ps{position:relative;height:100%;background:linear-gradient(180deg,#CDD9E2,#B7C6D2);border-radius:25px;overflow:hidden;padding:14px 10px 10px;font-size:11px;line-height:1.3}
+.st-ph{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
 .st-ph b{color:var(--accent);font-size:14px;font-weight:800}
-.st-ph span{color:var(--muted);font-size:10px}
-.st-lab{color:var(--muted);font-size:10px;margin-top:10px}
-.st-big{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
-.st-sub{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
-.st-sub i{width:7px;height:7px;border-radius:50%;background:#2e9e5b;animation:stPulse 1.6s infinite}
+.st-ph span{color:var(--muted);font-size:10px;font-weight:700}
+.st-kpi{background:var(--navy-bg);box-shadow:0 8px 16px rgba(20,40,60,.3);border-radius:16px;padding:9px 10px;margin-top:8px;color:#F4F8FB}
+.st-lab{color:#B9CCDA;font-size:9.5px;font-weight:700}
+.st-big{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.st-sub{font-size:9.5px;color:#C9D8E3;display:flex;align-items:center;gap:5px}
+.st-sub i{width:7px;height:7px;border-radius:50%;background:#5BD08A;animation:stPulse 1.6s infinite}
 @keyframes stPulse{50%{opacity:.3}}
-.st-chart{display:flex;align-items:flex-end;gap:4px;height:62px;margin:6px 0 2px}
-.st-chart span{flex:1;background:#BBD9EC;border-radius:3px 3px 0 0}
-.st-chart span:last-child{background:var(--accent);transition:height .9s ease-out}
-.st-sales{margin-top:4px}
-.st-row{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:10.5px}
+.st-box{background:var(--glass);border:var(--glass-edge);border-radius:14px;padding:7px 8px;margin-top:7px}
+.st-box h5{margin:0 0 3px;font-size:9.5px;color:var(--muted);font-weight:800}
+.st-chart{display:flex;align-items:flex-end;gap:4px;height:50px}
+.st-chart span{flex:1;background:var(--c-ice);border-radius:4px 4px 2px 2px;box-shadow:0 2px 4px rgba(27,52,74,.15)}
+.st-chart span:last-child{background:var(--btn-blue);transition:height .9s ease-out}
+.st-row{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.7);font-size:10px}
+.st-row:last-child{border-bottom:0}
 .st-row b{font-weight:700}
-.st-row span{grid-column:1;color:var(--muted);font-size:9.5px}
+.st-row span{grid-column:1;color:var(--muted);font-size:9px}
 .st-row em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:800}
-.st-row.fresh{background:var(--tint);margin:0 -6px;padding:5px 6px;border-radius:7px;animation:stIn .4s ease-out}
-.st-toast{position:absolute;left:8px;right:8px;top:8px;background:var(--accent);color:#fff;border-radius:12px;padding:8px 10px;font-weight:700;font-size:11px;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:2}
+.st-row.fresh{background:rgba(255,255,255,.8);margin:0 -5px;padding:4px 5px;border-radius:8px;animation:stIn .4s ease-out}
+.st-toast{position:absolute;left:8px;right:8px;top:8px;background:var(--btn-blue);box-shadow:var(--btn-shadow);color:#fff;border-radius:14px;padding:8px 10px;font-weight:700;font-size:11px;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:2}
 .st-toast.on{transform:none}
 .st-toast small{display:block;font-weight:400;opacity:.9;font-size:10px}
-.st-cap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;min-height:76px}
+.st-cap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;min-height:76px;position:relative}
 .st-dots{display:flex;flex-direction:column;gap:6px;padding-top:6px}
-.st-dots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .2s}
+.st-dots i{width:9px;height:9px;border-radius:50%;background:rgba(27,52,74,.18);transition:background .2s}
 .st-dots i.on{background:var(--accent)}
-.st-cap p{margin:0;font-size:16px;line-height:1.45}
-.st-cap b{display:block;font-size:17px}
+.st-cap p{margin:0;font-size:15.5px;line-height:1.45}
+.st-cap b{display:block;font-size:16.5px;color:var(--head)}
 .st-cap span{color:var(--muted)}
-.fld{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:14px}
-.fld div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
-.fld small{display:block;color:var(--muted);font-size:13px}
-.fld b{font-size:16px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Uzaa, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100" width="98" height="35" aria-hidden="true"><path d="M9 14H31V55A15 15 0 0 0 61 55V32H52L72 4L92 32H83V55A37 37 0 0 1 9 55Z" fill="#0B5C87" stroke="#0B5C87" stroke-width="3" stroke-linejoin="round"/><path d="M106.151677852349 92.0V79.43624161073825L139.0268456375839 43.210738255033554L141.3302013422819 48.44563758389262H107.51275167785235V34.83489932885906H155.255033557047V47.3986577181208L123.21744966442952 83.72885906040268L120.91409395973155 78.38926174496645H155.35973154362415V92.0Z M179.16375838926174 93.25637583892617Q172.98657718120808 93.25637583892617 168.48456375838927 91.26711409395973Q163.98255033557047 89.27785234899329 161.57449664429532 85.56107382550336Q159.16644295302015 81.84429530201342 159.16644295302015 76.71409395973154Q159.16644295302015 71.8979865771812 161.36510067114097 68.18120805369128Q163.56375838926175 64.46442953020134 168.11812080536913 61.95167785234899Q172.6724832214765 59.43892617449664 179.4778523489933 58.39194630872483L196.96241610738255 55.56510067114094V67.08187919463087L182.3046979865772 69.6993288590604Q178.9543624161074 70.32751677852349 177.1744966442953 71.84563758389262Q175.39463087248322 73.36375838926175 175.39463087248322 76.19060402684563Q175.39463087248322 78.80805369127516 177.38389261744967 80.27382550335571Q179.37315436241613 81.73959731543624 182.3046979865772 81.73959731543624Q186.1785234899329 81.73959731543624 189.11006711409397 80.06442953020135Q192.04161073825503 78.38926174496645 193.66442953020135 75.51006711409397Q195.28724832214766 72.63087248322148 195.28724832214766 69.17583892617449V54.308724832214764Q195.28724832214766 51.06308724832215 192.7221476510067 48.86442953020134Q190.15704697986578 46.665771812080536 185.75973154362418 46.665771812080536Q181.57181208053692 46.665771812080536 178.3785234899329 48.96912751677852Q175.18523489932886 51.272483221476506 173.71946308724833 55.04161073825503L161.15570469798658 49.0738255033557Q162.8308724832215 44.257718120805364 166.49530201342282 40.80268456375839Q170.15973154362416 37.34765100671141 175.28993288590604 35.46308724832215Q180.42013422818792 33.578523489932884 186.49261744966444 33.578523489932884Q193.71677852348995 33.578523489932884 199.26577181208054 36.19597315436241Q204.81476510067114 38.81342281879194 207.903355704698 43.47248322147651Q210.99194630872483 48.131543624161075 210.99194630872483 54.308724832214764V92.0H196.33422818791948V82.78657718120806L199.89395973154365 82.15838926174497Q197.3812080536913 85.92751677852348 194.34496644295302 88.38791946308724Q191.30872483221478 90.848322147651 187.53959731543625 92.05234899328859Q183.77046979865773 93.25637583892617 179.16375838926174 93.25637583892617Z M239.40268456375838 93.25637583892617Q233.2255033557047 93.25637583892617 228.7234899328859 91.26711409395973Q224.22147651006713 89.27785234899329 221.81342281879196 85.56107382550336Q219.4053691275168 81.84429530201342 219.4053691275168 76.71409395973154Q219.4053691275168 71.8979865771812 221.60402684563758 68.18120805369128Q223.8026845637584 64.46442953020134 228.35704697986577 61.95167785234899Q232.91140939597315 59.43892617449664 239.71677852348995 58.39194630872483L257.2013422818792 55.56510067114094V67.08187919463087L242.54362416107384 69.6993288590604Q239.19328859060403 70.32751677852349 237.41342281879196 71.84563758389262Q235.63355704697986 73.36375838926175 235.63355704697986 76.19060402684563Q235.63355704697986 78.80805369127516 237.62281879194632 80.27382550335571Q239.61208053691274 81.73959731543624 242.54362416107384 81.73959731543624Q246.41744966442954 81.73959731543624 249.34899328859063 80.06442953020135Q252.2805369127517 78.38926174496645 253.90335570469801 75.51006711409397Q255.5261744966443 72.63087248322148 255.5261744966443 69.17583892617449V54.308724832214764Q255.5261744966443 51.06308724832215 252.96107382550338 48.86442953020134Q250.39597315436242 46.665771812080536 245.9986577181208 46.665771812080536Q241.81073825503356 46.665771812080536 238.61744966442953 48.96912751677852Q235.4241610738255 51.272483221476506 233.95838926174497 55.04161073825503L221.39463087248322 49.0738255033557Q223.06979865771814 44.257718120805364 226.73422818791948 40.80268456375839Q230.3986577181208 37.34765100671141 235.52885906040268 35.46308724832215Q240.65906040268456 33.578523489932884 246.73154362416108 33.578523489932884Q253.9557046979866 33.578523489932884 259.5046979865772 36.19597315436241Q265.0536912751678 38.81342281879194 268.1422818791947 43.47248322147651Q271.2308724832215 48.131543624161075 271.2308724832215 54.308724832214764V92.0H256.5731543624161V82.78657718120806L260.13288590604026 82.15838926174497Q257.6201342281879 85.92751677852348 254.58389261744966 88.38791946308724Q251.54765100671142 90.848322147651 247.7785234899329 92.05234899328859Q244.00939597315437 93.25637583892617 239.40268456375838 93.25637583892617Z" fill="#0B5C87"/></svg></a>
     <nav aria-label="Main">
-      <a href="#how">How it works</a>
       <a href="#features">Features</a>
-      <a href="#credit">Credit</a>
       <a href="#demo">Live demo</a>
-      <a href="#hardware">Hardware</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">Questions</a>
-      <a href="/signup" data-in="hide">Create account</a>
     </nav>
-    <a class="btn ghost" href="/login" data-in="shop">Sign in</a>
-    <a class="btn primary" href="https://wa.me/254141025616?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Uzaa%20POS." rel="noopener">Book a demo</a>
+    <a class="signin" href="/login" data-in="shop">Sign in</a>
+    <a class="btn demo-btn" href="https://wa.me/254141025616?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Uzaa%20POS." rel="noopener">Book a demo</a>
+    <a class="btn primary" href="/signup" data-in="hide">Try Uzaa free</a>
   </div>
 </header>
 
@@ -221,36 +344,50 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <p class="eyebrow">Point of sale for Kenyan businesses</p>
       <h1>Run your shop from one simple screen.</h1>
-      <p class="lead">Tap to sell, and one button prints the receipt on your Bluetooth printer. It keeps selling when the network is down. Stock goes down by itself and your stats update live, so you see what sold, what is running low and which branch did best. Install it on any phone, tablet or laptop.</p>
-      <div class="row">
-        <a class="btn primary" href="https://wa.me/254141025616?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Uzaa%20POS." rel="noopener">Book a demo</a>
-        <a class="btn" href="#demo">Try it live</a>
+      <p class="lead">Sell in a few taps, print the receipt, and see your profit, stock and every branch live. Even when the network is down.</p>
+      <div class="start" id="start">
+        <div class="fresh">
+          <a class="btn gbtn" href="/api/auth/google?next=%2Fhome">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            <span>Continue with Google</span>
+          </a>
+          <div class="or">OR</div>
+          <a class="btn primary" href="/signup">Continue with email</a>
+          <p class="have">Already using Uzaa? <a href="/login">Sign in</a></p>
+          <p class="small">Start with a 7-day free trial. By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy policy</a>.</p>
+        </div>
+        <div class="welcome">
+          <h3>Welcome back.</h3>
+          <p class="muted" style="margin:0 0 14px">You are signed in.</p>
+          <a class="btn primary" href="/home">Open my shop</a>
+        </div>
       </div>
     </div>
+    <div class="stage-card">
     <div class="story" id="story" data-mode="wide">
-      <div class="st-wrap" role="img" aria-label="Animation of a sale. Items are scanned on a tablet, the customer pays by M-Pesa, the receipt prints, and the owner sees the sale appear live on their phone.">
+      <div class="st-wrap" role="img" aria-label="Animation of a sale in Uzaa. Items are tapped on a tablet, the customer pays by M-Pesa, the receipt prints, and the owner sees the sale appear live on their phone.">
         <div class="st-stage" aria-hidden="true">
           <div class="st-grp">
             <div class="st-tablet"><div class="st-scr">
               <div class="st-bar"><b>Uzaa</b><span>Mama Njeri Stores / Tom Mboya Branch</span></div>
               <div class="st-body">
                 <div class="st-tiles">
-                  <div class="st-tile">Maize flour 2kg<i>KES 150</i></div>
-                  <div class="st-tile">Sugar 1kg<i>KES 180</i></div>
-                  <div class="st-tile">Fresh milk 500ml<i>KES 60</i></div>
-                  <div class="st-tile">Bread 400g<i>KES 65</i></div>
-                  <div class="st-tile">Cooking oil 1L<i>KES 330</i></div>
-                  <div class="st-tile">Tea leaves 250g<i>KES 130</i></div>
+                  <div class="st-tile"><u style="background:var(--c-amber)">MF</u>Maize flour 2kg<i>KES 150<em>24 left</em></i></div>
+                  <div class="st-tile"><u style="background:var(--c-ice)">SU</u>Sugar 1kg<i>KES 180<em>18 left</em></i></div>
+                  <div class="st-tile"><u style="background:var(--c-teal)">FM</u>Fresh milk 500ml<i>KES 60<em class="lo">4 left</em></i></div>
+                  <div class="st-tile"><u style="background:var(--c-peach)">BR</u>Bread 400g<i>KES 65<em>30 left</em></i></div>
+                  <div class="st-tile"><u style="background:var(--c-lav)">CO</u>Cooking oil 1L<i>KES 330<em>12 left</em></i></div>
+                  <div class="st-tile"><u style="background:var(--c-pale)">TL</u>Tea leaves 250g<i>KES 130<em>9 left</em></i></div>
                 </div>
                 <div class="st-cart">
                   <h4>Current sale</h4>
                   <div class="st-lines"><div class="st-empty">Scan or tap an item to start.</div></div>
                   <div class="st-pay"><span>Cash</span><span>M-Pesa</span><span>Card</span></div>
                   <div class="st-total"><span>Total</span><b>0</b></div>
-                  <div class="st-charge">Charge</div>
+                  <div class="st-charge">Charge and print</div>
                 </div>
               </div>
               <div class="st-done"><s></s>Sale saved</div>
@@ -271,33 +408,215 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
           <div class="st-phone"><div class="st-ps">
             <div class="st-toast">New sale: KES 515<small>Tom Mboya, M-Pesa</small></div>
             <div class="st-ph"><b>Uzaa</b><span>Owner</span></div>
-            <div class="st-lab">Today, all branches</div>
-            <div class="st-big">KES <span id="st-tot">18,240</span></div>
-            <div class="st-sub"><i></i><span id="st-cnt">41</span> sales, live</div>
-            <div class="st-chart"><span style="height:48%"></span><span style="height:62%"></span><span style="height:71%"></span><span style="height:58%"></span><span style="height:80%"></span><span style="height:66%"></span><span style="height:55%"></span></div>
-            <div class="st-lab" style="margin-top:2px">Latest sales</div>
-            <div class="st-sales">
-              <div class="st-row"><b>Tom Mboya</b><span>Cash &middot; 14:21</span><em>240</em></div>
-              <div class="st-row"><b>Westlands</b><span>M-Pesa &middot; 14:09</span><em>1,180</em></div>
-              <div class="st-row"><b>Tom Mboya</b><span>Card &middot; 13:58</span><em>620</em></div>
+            <div class="st-kpi">
+              <div class="st-lab">Sales today, all branches</div>
+              <div class="st-big">KES <span id="st-tot">18,240</span></div>
+              <div class="st-sub"><i></i><span id="st-cnt">41</span> sales, live</div>
+            </div>
+            <div class="st-box"><h5>This week</h5>
+              <div class="st-chart"><span style="height:48%"></span><span style="height:62%"></span><span style="height:71%"></span><span style="height:58%"></span><span style="height:80%"></span><span style="height:66%"></span><span style="height:55%"></span></div>
+            </div>
+            <div class="st-box"><h5>Latest sales</h5>
+              <div class="st-sales">
+                <div class="st-row"><b>Tom Mboya</b><span>Cash &middot; 14:21</span><em>240</em></div>
+                <div class="st-row"><b>Westlands</b><span>M-Pesa &middot; 14:09</span><em>1,180</em></div>
+                <div class="st-row"><b>Tom Mboya</b><span>Card &middot; 13:58</span><em>620</em></div>
+              </div>
             </div>
           </div></div>
         </div>
       </div>
       <div class="st-cap"><div class="st-dots"><i class="on"></i><i></i><i></i><i></i></div><p><b id="st-capt">Scan or tap</b><span id="st-capp">Scan the barcode or tap the item. The sale builds up on the right.</span></p></div>
     </div>
+
+    </div>
   </div>
   <div class="wrap">
     <div class="facts">
-      <div class="fact">Works with handheld barcode scanners</div>
-      <div class="fact">Prints receipts on a thermal printer</div>
-      <div class="fact">Each branch has its own stock</div>
-      <div class="fact">Cashiers see only what they need</div>
+      <div class="fact"><i style="background:var(--c-teal)"></i>Keeps selling with no network</div>
+      <div class="fact"><i style="background:var(--c-ice)"></i>Prints on Bluetooth thermal printers</div>
+      <div class="fact"><i style="background:var(--c-amber)"></i>Cash, M-Pesa, card, credit or split</div>
+      <div class="fact"><i style="background:var(--c-lav)"></i>Every branch in one place</div>
     </div>
   </div>
 </section>
 
-<section id="how" class="panel">
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">See your whole business</p>
+      <h2>Not just a till. Your shop, at a glance.</h2>
+      <p class="muted">Every sale feeds your dashboard, your stock and your money reports the moment it happens. Here is what you get, as it looks in the app.</p>
+    </div>
+    <div class="show" id="show">
+      <div class="ftabs" role="tablist" aria-label="Features">
+        <button class="ftab on" role="tab" aria-selected="true" aria-controls="fp-dash" id="ft-dash"><i style="background:var(--c-ice)"></i><div><b>Dashboard</b><span>Sales, profit and expenses for today, the week or the month.</span></div><em class="prog"></em></button>
+        <button class="ftab" role="tab" aria-selected="false" aria-controls="fp-ins" id="ft-ins" tabindex="-1"><i style="background:var(--c-lav)"></i><div><b>Insights</b><span>What stands out, written in plain words.</span></div><em class="prog"></em></button>
+        <button class="ftab" role="tab" aria-selected="false" aria-controls="fp-stock" id="ft-stock" tabindex="-1"><i style="background:var(--c-amber)"></i><div><b>Stock and reorders</b><span>Know what is running low before it runs out.</span></div><em class="prog"></em></button>
+        <button class="ftab" role="tab" aria-selected="false" aria-controls="fp-credit" id="ft-credit" tabindex="-1"><i style="background:var(--c-peach)"></i><div><b>Credit and part payment</b><span>Who owes you, and how much is left.</span></div><em class="prog"></em></button>
+        <button class="ftab" role="tab" aria-selected="false" aria-controls="fp-rcpt" id="ft-rcpt" tabindex="-1"><i style="background:var(--c-teal)"></i><div><b>WhatsApp receipts</b><span>Every item, sent to the customer in one tap.</span></div><em class="prog"></em></button>
+        <button class="ftab" role="tab" aria-selected="false" aria-controls="fp-close" id="ft-close" tabindex="-1"><i style="background:var(--c-pale)"></i><div><b>Close the day</b><span>Count the drawer. Uzaa tells you what should be there.</span></div><em class="prog"></em></button>
+      </div>
+
+      <div class="fpanes">
+        <div class="fpane on" id="fp-dash" role="tabpanel" aria-labelledby="ft-dash">
+          <div>
+            <h3>Your numbers, ready every day</h3>
+            <p class="muted">Open Reports and see the day, the week or the month for one branch or all of them. No adding up at night.</p>
+            <ul class="tick"><li>Sales, gross profit and expenses side by side</li><li>Sales by hour or by day, and your busiest times</li><li>How customers paid: cash, M-Pesa, card, credit</li><li>Every sale out to Excel for your accountant</li></ul>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="sbar">Reports<span>This week &middot; All branches</span></div>
+            <div class="m-hero"><div class="k">Good afternoon, Njeri</div><div class="big">KES 112,480</div><p>Sales this week, <b>18% more</b> than last week</p>
+              <div class="splitbar"><i style="width:38%;background:#7FC3E6"></i><i style="width:44%;background:#5BD08A"></i><i style="width:10%;background:#A3A2D8"></i><i style="width:8%;background:#F5CF86"></i></div></div>
+            <div class="kp">
+              <div class="kpi teal"><div class="l">Gross profit</div><div class="v">KES 31,960</div><div class="s">28% margin</div></div>
+              <div class="kpi ice"><div class="l">Average sale</div><div class="v">KES 438</div><div class="s">per receipt</div></div>
+              <div class="kpi peach"><div class="l">Expenses</div><div class="v">KES 7,400</div><div class="s">Rent, transport</div></div>
+              <div class="kpi lav"><div class="l">Sales</div><div class="v">257</div><div class="s">receipts this week</div></div>
+            </div>
+            <div class="mcard"><h4>Sales by day<small>KES</small></h4>
+              <div class="bars"><div class="b"><i style="height:52%"></i><span>Mon</span></div><div class="b"><i style="height:44%"></i><span>Tue</span></div><div class="b"><i style="height:61%"></i><span>Wed</span></div><div class="b"><i style="height:57%"></i><span>Thu</span></div><div class="b"><i class="hi" style="height:92%"></i><span>Fri</span></div><div class="b"><i style="height:80%"></i><span>Sat</span></div><div class="b"><i style="height:35%"></i><span>Sun</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fpane" id="fp-ins" role="tabpanel" aria-labelledby="ft-ins" hidden>
+          <div>
+            <h3>Insights that tell you what to do</h3>
+            <p class="muted">Uzaa reads your sales and points out what matters: your best day, your best sellers, how customers pay and what is about to run out.</p>
+            <ul class="tick"><li>What stands out, in plain words</li><li>Your busiest day and hour, so you know when to have more hands</li><li>Best sellers, and a warning when one runs low</li><li>Missing cost prices flagged, so profit is real</li></ul>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="sbar">Insights<span>This week</span></div>
+            <div class="mcard"><h4>What stands out</h4>
+              <div class="lr"><span class="ic" style="background:var(--c-amber)">!</span><div class="t"><b>Fresh milk is your best seller and is running low</b><span>Reorder it before it runs out.</span></div><span class="pill blue">Reorder</span></div>
+              <div class="lr"><span class="ic" style="background:var(--c-teal)">Fri</span><div class="t"><b>Friday brought 31% of the money</b><span>Your best day this week</span></div></div>
+              <div class="lr"><span class="ic" style="background:var(--c-lav)">18%</span><div class="t"><b>Cooking oil 1L made 18% of your sales</b><span>48 sold this week</span></div></div>
+              <div class="lr"><span class="ic" style="background:var(--c-ice)">+12%</span><div class="t"><b>Customers spent more per visit</b><span>KES 438 against KES 391 before</span></div></div>
+            </div>
+            <div class="mcard"><h4>Busiest times<small>darker = more sales</small></h4>
+              <div class="heat">
+                <span></span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                <span>8am</span><i style="background:#D6E1E9"></i><i style="background:#D6E1E9"></i><i style="background:#C3DDEC"></i><i style="background:#D6E1E9"></i><i style="background:#9CC8E2"></i><i style="background:#C3DDEC"></i><i style="background:#E7EEF3"></i>
+                <span>12pm</span><i style="background:#9CC8E2"></i><i style="background:#C3DDEC"></i><i style="background:#9CC8E2"></i><i style="background:#9CC8E2"></i><i style="background:#2A8BBE"></i><i style="background:#5FA9D2"></i><i style="background:#C3DDEC"></i>
+                <span>5pm</span><i style="background:#5FA9D2"></i><i style="background:#9CC8E2"></i><i style="background:#5FA9D2"></i><i style="background:#5FA9D2"></i><i style="background:#0B5C87"></i><i style="background:#2A8BBE"></i><i style="background:#9CC8E2"></i>
+                <span>8pm</span><i style="background:#C3DDEC"></i><i style="background:#D6E1E9"></i><i style="background:#C3DDEC"></i><i style="background:#C3DDEC"></i><i style="background:#5FA9D2"></i><i style="background:#9CC8E2"></i><i style="background:#E7EEF3"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fpane" id="fp-stock" role="tabpanel" aria-labelledby="ft-stock" hidden>
+          <div>
+            <h3>Stock that counts itself</h3>
+            <p class="muted">Every sale takes the stock down, in each branch. Set a warning level per item and Uzaa tells you before the shelf is empty.</p>
+            <ul class="tick"><li>Sell by piece, kilo, litre or ml</li><li>Low and out of stock, at a glance</li><li>Send the reorder list to your supplier on WhatsApp</li><li>Stock value at cost, so you know what is sitting on the shelf</li></ul>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="sbar">Stock<span>Tom Mboya Branch</span></div>
+            <div class="kp">
+              <div class="kpi ice"><div class="l">Items tracked</div><div class="v">312</div></div>
+              <div class="kpi amber"><div class="l">Low or out</div><div class="v">9</div></div>
+            </div>
+            <div class="mcard"><h4>Running low<small>Reorder</small></h4>
+              <div class="lr"><span class="ic" style="background:var(--c-teal)">FM</span><div class="t"><b>Fresh milk 500ml</b><div class="lvl"><i style="width:12%;background:#F5CF86"></i></div></div><span class="pill low">4 left</span></div>
+              <div class="lr"><span class="ic" style="background:var(--c-lav)">CO</span><div class="t"><b>Cooking oil 1L</b><div class="lvl"><i style="width:22%;background:#F5CF86"></i></div></div><span class="pill low">6 left</span></div>
+              <div class="lr"><span class="ic" style="background:var(--c-peach)">SR</span><div class="t"><b>Salt 1kg</b><div class="lvl"><i style="width:0"></i></div></div><span class="pill out">Out</span></div>
+              <div class="lr"><span class="ic" style="background:var(--c-ice)">SU</span><div class="t"><b>Sugar 1kg</b><div class="lvl"><i style="width:64%;background:#5FA9D2"></i></div></div><span class="pill">18 left</span></div>
+            </div>
+            <div class="mcard" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b style="font-size:12.5px">Reorder list ready</b><div style="font-size:11px;color:var(--muted)">9 items for Mwangi Distributors</div></div><span class="pill wa">Send on WhatsApp</span></div>
+          </div>
+        </div>
+
+        <div class="fpane" id="fp-credit" role="tabpanel" aria-labelledby="ft-credit" hidden>
+          <div>
+            <h3>Credit and part payment, without the exercise book</h3>
+            <p class="muted">Give goods on credit or take a deposit and let the customer pay the rest bit by bit. Uzaa keeps the name, the number and the balance.</p>
+            <ul class="tick"><li>Set the most one person may owe</li><li>Record each instalment and watch the balance come down</li><li>Remind them on WhatsApp with the message already written</li><li>Customers and loyalty points, if you want them</li></ul>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="sbar">Credit<span>All customers</span></div>
+            <div class="m-hero amber"><div class="k">Owed to you</div><div class="big">KES 14,890</div><p>7 customers &middot; KES 3,200 paid this week</p></div>
+            <div class="mcard"><h4>Who owes you</h4>
+              <div class="lr"><span class="ic" style="background:var(--c-ice)">JK</span><div class="t"><b>John Kamau</b><span>Paid 2,000 of 3,250</span><div class="lvl"><i style="width:62%;background:#2A8BBE"></i></div></div><span class="a">1,250</span></div>
+              <div class="lr"><span class="ic" style="background:var(--c-lav)">MO</span><div class="t"><b>Mama Otieno</b><span>Due Friday</span><div class="lvl"><i style="width:30%;background:#2A8BBE"></i></div></div><span class="a">740</span></div>
+              <div class="lr"><span class="ic" style="background:var(--c-teal)">AW</span><div class="t"><b>Akinyi W.</b><span>Deposit on a dress, 3 instalments</span><div class="lvl"><i style="width:45%;background:#2A8BBE"></i></div></div><span class="a">2,200</span></div>
+            </div>
+            <div class="mcard" style="display:flex;gap:8px;justify-content:flex-end"><span class="pill">Record payment</span><span class="pill wa">Remind on WhatsApp</span></div>
+          </div>
+        </div>
+
+        <div class="fpane" id="fp-rcpt" role="tabpanel" aria-labelledby="ft-rcpt" hidden>
+          <div>
+            <h3>Receipts on WhatsApp, item by item</h3>
+            <p class="muted">No paper? Tap E-receipt after the sale. WhatsApp opens with your thank-you message, every item bought and a link to a receipt page with your logo.</p>
+            <ul class="tick"><li>Sent from your shop's own WhatsApp, no SMS charges</li><li>Each item with quantity, price and total</li><li>Your logo and colours on the receipt page</li><li>Or print on a 58 mm or 80 mm thermal printer</li></ul>
+          </div>
+          <div class="screen" aria-hidden="true" style="padding:10px">
+            <div class="wa-chat">
+              <div class="wa-top"><i></i><div>Wanjiku<small>online</small></div></div>
+              <div class="bub">Hi Wanjiku, thank you for shopping with Mama Njeri Stores!
+
+You bought:
+- Maize flour 2kg: 1 x 150 = 150
+- Sugar 1kg: 1 x 180 = 180
+- Fresh milk 500ml: 2 x 60 = 120
+- Bread 400g: 1 x 65 = 65
+
+Your receipt #412 for KES 515 is here:
+<a>uzaa.co.ke/r/7Hq2xK</a>
+
+We look forward to seeing you again.<time>14:33</time></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fpane" id="fp-close" role="tabpanel" aria-labelledby="ft-close" hidden>
+          <div>
+            <h3>Close the day in two minutes</h3>
+            <p class="muted">At closing time the cashier counts the cash. Uzaa already knows what should be in the drawer, so a shortage shows up the same day, not at the end of the month.</p>
+            <ul class="tick"><li>Cash expected, counted and the difference</li><li>Each payment method on its own line, split payments included</li><li>Expenses paid from the till taken off</li><li>A summary on your phone every evening</li></ul>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="sbar">Close the day<span>Tue 8 Dec &middot; Tom Mboya</span></div>
+            <div class="m-hero"><div class="k">Cash that should be in the drawer</div><div class="big">KES 12,340</div><p>Cash sales 13,540 less 1,200 paid out for transport</p></div>
+            <div class="cash">
+              <div class="kpi ice"><div class="l">Counted</div><div class="v">KES 12,300</div></div>
+              <div class="kpi peach"><div class="l">Difference</div><div class="v">- KES 40</div></div>
+            </div>
+            <div class="mcard" style="margin-top:10px"><h4>How customers paid</h4>
+              <div class="donut"><div class="d" style="background:conic-gradient(#5BD08A 0 52%,#7FC3E6 52% 83%,#A3A2D8 83% 93%,#F5CF86 93% 100%)"></div>
+                <div class="legend"><div><i style="background:#5BD08A"></i>M-Pesa<b>22,800</b></div><div><i style="background:#7FC3E6"></i>Cash<b>13,540</b></div><div><i style="background:#A3A2D8"></i>Card<b>4,300</b></div><div><i style="background:#F5CF86"></i>Credit<b>3,100</b></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Also in every plan</p>
+      <h2>Built for how shops here actually work.</h2>
+    </div>
+    <div class="inc">
+      <div><i style="background:var(--c-teal)"></i><span><b>Keeps selling with no network</b><p>Sales wait on the phone and upload by themselves when you are back online, never twice.</p></span></div>
+      <div><i style="background:var(--c-ice)"></i><span><b>One button to charge and print</b><p>Bluetooth thermal printers, 58 mm or 80 mm. Print every time, ask, or never.</p></span></div>
+      <div><i style="background:var(--c-lav)"></i><span><b>Branches and staff roles</b><p>Owner sees everything. Managers run stock. Cashiers see only the till and their own sales.</p></span></div>
+      <div><i style="background:var(--c-amber)"></i><span><b>Split payments</b><p>Part cash, part M-Pesa on one sale. Each part counted under its own method.</p></span></div>
+      <div><i style="background:var(--c-peach)"></i><span><b>Expenses</b><p>Record rent, transport and stock buys, and see where the money went.</p></span></div>
+      <div><i style="background:var(--c-pale)"></i><span><b>Made to fit your business</b><p>Shop, pharmacy, salon or hardware. Your own units, categories and extra fields.</p></span></div>
+      <div><i style="background:var(--c-teal)"></i><span><b>Install it like an app</b><p>Open uzaa.co.ke and add it to the home screen. Nothing to download from Google Play.</p></span></div>
+      <div><i style="background:var(--c-ice)"></i><span><b>Barcodes if you use them</b><p>Handheld scanner or the phone camera. Or switch barcodes off and sell by name.</p></span></div>
+      <div><i style="background:var(--c-lav)"></i><span><b>Hardware we can supply</b><p>Printer, scanner and tablet, from KES 30,000. We check what you already own first.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
     <h2>Set up in the morning. Sell by lunch.</h2>
@@ -319,111 +638,6 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
       <div class="dm-ph"><p>The live demo loads as you scroll. If it does not appear, press the button.</p><button type="button" class="btn primary" id="dm-start">Start the demo</button></div>
     </div>
     <noscript><p class="muted">The live demo needs JavaScript. Message us on WhatsApp and we will show you on a call.</p></noscript>
-  </div>
-</section>
-
-<section id="features">
-  <div class="wrap">
-    <p class="eyebrow">Built for how shops here actually work</p>
-    <h2>The things that slow a counter down, handled.</h2>
-    <div class="grid3" style="margin-top:22px">
-      <div class="card"><h3>Keeps selling with no network</h3><p class="muted">When the internet drops, the till carries on. Each sale is kept on the phone and sent up by itself the moment you are back online, with nothing recorded twice.</p></div>
-      <div class="card"><h3>One button to charge and print</h3><p class="muted">No menus to hunt through. One tap saves the sale and sends the receipt to your Bluetooth thermal printer, 58 mm or 80 mm.</p></div>
-      <div class="card"><h3>Install it like an app</h3><p class="muted">Open uzaa.co.ke once and add it to the home screen. It opens full screen, starts fast, and there is nothing to download from Google Play.</p></div>
-      <div class="card"><h3>Sell by litre, kilo or piece</h3><p class="muted">Milk in litres, sugar in kilos, oil by the half litre. Each item carries its own unit and takes decimal quantities, so 0.5 is a normal sale.</p></div>
-      <div class="card"><h3>Your own categories</h3><p class="muted">Group what you sell the way you think of it, and tap a category at the till to find things fast. You add and rename them yourself in Settings.</p></div>
-      <div class="card"><h3>Credit, recorded properly</h3><p class="muted">Switch on credit sales and Credit becomes a payment method. Uzaa keeps the name, the number, what they took and what they owe, takes part payments, and opens WhatsApp with the reminder ready.</p></div>
-      <div class="card"><h3>Receipts your way</h3><p class="muted">Print every time, ask each time, or never print at all. The sale is always saved either way.</p></div>
-      <div class="card"><h3>Every sale out to Excel</h3><p class="muted">Pick any dates and download one file with the totals, the payment methods and every item sold. Good for your accountant and for KRA.</p></div>
-      <div class="card"><h3>Barcodes only if you use them</h3><p class="muted">Scan with a handheld reader, or switch barcodes off completely and work by name. The screen changes to match.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="panel">
-  <div class="wrap">
-    <p class="eyebrow">Your people, your rules</p>
-    <h2>Everyone sees only what they should.</h2>
-    <div class="tw" style="margin-top:20px">
-      <table>
-        <thead><tr><th>Role</th><th>Sees</th><th>Can do</th></tr></thead>
-        <tbody>
-          <tr><td><b>Owner</b></td><td>Everything, across every branch</td><td>Settings, branches, staff, products, stock, reports, selling</td></tr>
-          <tr><td><b>Manager</b></td><td>Sales, stock and reports for all branches</td><td>Products, stock changes, reports, selling</td></tr>
-          <tr><td><b>Cashier</b></td><td>The sell screen and their own sales, in their own branch</td><td>Sell and reprint their own receipts</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Made to fit</p>
-      <h2>Your business is not the same as the next one.</h2>
-      <p class="muted">A pharmacy needs an expiry date. A salon sells services, not products. A hardware store sells by the metre or the bag. You change the names and the extra fields yourself, in Settings, in a minute.</p>
-      <ul class="tick">
-        <li>Call what you sell a product, a menu item, a service or a medicine</li>
-        <li>Add your own fields: brand, size, expiry date, batch number</li>
-        <li>Set your tax rate and the payment methods you accept</li>
-        <li>Put your address, PIN and a thank-you message on every receipt</li>
-      </ul>
-    </div>
-    <div class="card"><p class="eyebrow" style="margin-bottom:6px">Example: a pharmacy</p><h3>Add a medicine</h3><div class="fld"><div><small>Medicine</small><b>Amoxicillin 500mg</b></div><div><small>Price</small><b>KES 450</b></div><div><small>Expiry date</small><b>30 Jun 2027</b></div><div><small>Batch number</small><b>AX-2291</b></div></div><p class="muted" style="margin:14px 0 0;font-size:15px">The expiry date and batch number are extra fields this shop added itself.</p></div>
-  </div>
-</section>
-
-<section id="credit" class="panel">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Deni, without the exercise book</p>
-      <h2>Know exactly who owes you what.</h2>
-      <p class="muted">Most shops give credit to people they know. The problem is never the credit, it is remembering it. Switch credit sales on in Settings and Uzaa keeps the book for you.</p>
-      <ul class="tick">
-        <li>Credit becomes a payment method at the till, so stock still goes down and the sale still counts</li>
-        <li>Save the customer once: name and phone number, then pick them in two taps</li>
-        <li>Set the most one person may owe, and a cashier cannot go past it</li>
-        <li>Take part payments and watch the balance come down</li>
-        <li>Tap Remind to open WhatsApp with the message already written</li>
-      </ul>
-    </div>
-    <div class="card">
-      <p class="eyebrow" style="margin-bottom:6px">Example: the credit list</p>
-      <h3>Who owes you</h3>
-      <div class="fld">
-        <div><small>John Kamau &middot; 0733 444 555</small><b>KES 1,250</b></div>
-        <div><small>Mama Otieno &middot; 0722 000 111</small><b>KES 740</b></div>
-        <div><small>Baba Shiro &middot; 0711 222 333</small><b>Cleared</b></div>
-        <div><small>Owed to you today</small><b>KES 1,990</b></div>
-      </div>
-      <p class="muted" style="margin:14px 0 0;font-size:15px">Tap a name to see what they took, record what they paid, or send the reminder.</p>
-    </div>
-  </div>
-</section>
-
-<section id="hardware">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Hardware</p>
-      <h2>Plug in, scan, print.</h2>
-      <p class="muted">Uzaa runs in a web browser, so there is nothing to install. A handheld scanner types the barcode for you. A thermal printer prints the receipt. If you already own a laptop, a printer or a scanner, we will check them with you at the demo.</p>
-      <ul class="tick">
-        <li>Handheld barcode scanners, USB or Bluetooth</li>
-        <li>Thermal receipt printers for 58 mm and 80 mm paper</li>
-        <li>Tablets, laptops and phones</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Basic hardware setup</h3>
-      <div class="price">from KES 30,000</div>
-      <p class="muted">Billed separately from the software.</p>
-      <ul class="tick" style="margin-bottom:0">
-        <li>Receipt printer</li>
-        <li>Handheld barcode scanner</li>
-        <li>Tablet</li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -469,7 +683,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   </div>
 </section>
 
-<section id="faq" class="panel">
+<section id="faq">
   <div class="wrap" style="max-width:820px">
     <p class="eyebrow">Questions</p>
     <h2>What shop owners ask first.</h2>
@@ -490,11 +704,25 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 <section>
   <div class="wrap">
     <div class="cta">
-      <h2>See it on your own products.</h2>
-      <p style="max-width:34em;margin:0 auto 22px">Tell us what you sell. We will show you Uzaa set up for your business and answer your questions.</p>
-      <div class="row" style="justify-content:center">
-        <a class="btn" href="https://wa.me/254141025616?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Uzaa%20POS." rel="noopener">Talk to us on WhatsApp</a>
-        <a class="btn ghost" href="mailto:hello@biziirise.com?subject=Uzaa%20POS%20demo">hello@biziirise.com</a>
+      <div>
+        <p class="eyebrow" style="color:#7FC3E6">Start today</p>
+        <h2>See it on your own products.</h2>
+        <p style="max-width:30em">Set up your shop in a few minutes and try it free for 7 days. Want us to walk you through it first? <a class="wa" href="https://wa.me/254141025616?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Uzaa%20POS." rel="noopener">Talk to us on WhatsApp</a>.</p>
+      </div>
+      <div class="start">
+        <div class="fresh">
+          <a class="btn gbtn" href="/api/auth/google?next=%2Fhome">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            <span>Continue with Google</span>
+          </a>
+          <div class="or">OR</div>
+          <a class="btn primary" href="/signup">Continue with email</a>
+          <p class="have">Already using Uzaa? <a href="/login">Sign in</a></p>
+        </div>
+        <div class="welcome">
+          <h3>Welcome back.</h3>
+          <a class="btn primary" href="/home">Open my shop</a>
+        </div>
       </div>
     </div>
   </div>
@@ -505,7 +733,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
 <footer>
   <div class="wrap">
     <p><b style="color:var(--ink)">Uzaa</b> is made by The Biziirise Solutions, Norfolk Towers, Kijabe Street, Block G, Nairobi.<br>Phone +254 141 025 616 &middot; <a href="mailto:hello@biziirise.com">hello@biziirise.com</a></p>
-    <p style="margin:0">Prices are in Kenya shillings. <a href="/terms">Terms of service</a></p>
+    <p style="margin:0">Prices are in Kenya shillings. <a href="/terms">Terms of service</a> &middot; <a href="/privacy">Privacy policy</a></p>
   </div>
 </footer>
 
@@ -609,15 +837,49 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:15px;border-top:1px soli
   }else{go();}
 })();
 </script>
-<script type="module" src="/uzaa-assistant.js"></script>
 <script>
-// Already signed in? The installed app goes straight to the shop instead of this page, and in a
-// browser the header offers "Open my shop" instead of "Sign in" / "Create account".
+// Feature showcase: tabs that move on by themselves every 7 seconds while on screen, until someone picks one.
+(function(){
+  var root=document.getElementById('show');if(!root)return;
+  var tabs=[].slice.call(root.querySelectorAll('.ftab')),auto=true,t=null,vis=false,cur=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pick(i,focus){
+    cur=(i+tabs.length)%tabs.length;
+    tabs.forEach(function(b,k){
+      var on=k===cur,p=document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('on',on);b.classList.remove('run');b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
+      p.classList.toggle('on',on);p.hidden=!on;
+    });
+    if(focus)tabs[cur].focus();
+    var b=tabs[cur];if(b.scrollIntoView&&window.innerWidth<960){var s=b.parentNode;s.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})}
+    timer();
+  }
+  function timer(){
+    clearTimeout(t);
+    if(!auto||!vis||reduce||document.hidden)return;
+    void tabs[cur].offsetWidth;tabs[cur].classList.add('run');
+    t=setTimeout(function(){pick(cur+1)},7000);
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){auto=false;pick(i)});
+    b.addEventListener('keydown',function(e){
+      var k=e.key;if(k==='ArrowDown'||k==='ArrowRight'){e.preventDefault();auto=false;pick(cur+1,true)}
+      else if(k==='ArrowUp'||k==='ArrowLeft'){e.preventDefault();auto=false;pick(cur-1,true)}
+    });
+  });
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)timer();else{clearTimeout(t);tabs[cur].classList.remove('run')}},{threshold:.35}).observe(root);
+  document.addEventListener('visibilitychange',timer);
+})();
+</script>
+<script>
+// Already signed in? The installed app goes straight to the shop instead of this page. In a browser the
+// sign-up cards become "Open my shop", and the header's Sign in does too.
 (function(){
   var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   fetch('/api/auth/me', { cache: 'no-store', credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (!j || !j.user) return;
     if (app) { location.replace('/home'); return; }
+    document.body.classList.add('signed');
     document.querySelectorAll('[data-in="hide"]').forEach(function(a){ a.style.display = 'none'; });
     document.querySelectorAll('[data-in="shop"]').forEach(function(a){ a.textContent = 'Open my shop'; a.href = '/home'; });
   }).catch(function(){});
