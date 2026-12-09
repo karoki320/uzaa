@@ -46,6 +46,10 @@ module.exports = {
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
         ],
       },
+      // customers' e-receipts, signing links and pay links are private: never in search results
+      ...['/r/:path*', '/agreement/:path*', '/pay/:path*', '/api/:path*'].map((source) => ({
+        source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      })),
       // Agreement PDFs open in the browser's own PDF viewer, which the page policy above would block.
       ...['/api/agreement/:path*', '/api/admin/agreements/pdf'].map((source) => ({
         source,

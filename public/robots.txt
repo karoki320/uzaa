@@ -1,0 +1,26 @@
+# Uzaa: the public pages are open to search engines; the app behind sign-in is not.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /pos
+Disallow: /products
+Disallow: /stock
+Disallow: /sales
+Disallow: /reports
+Disallow: /expenses
+Disallow: /credit
+Disallow: /customers
+Disallow: /staff
+Disallow: /branches
+Disallow: /settings
+Disallow: /billing
+Disallow: /security
+Disallow: /admin
+Disallow: /agent
+Disallow: /partner
+Disallow: /home
+Disallow: /mfa
+Disallow: /reset-password
+Disallow: /auth/
+
+Sitemap: https://www.uzaa.co.ke/sitemap.xml

@@ -3,6 +3,7 @@ import { AuthProvider } from '@/lib/auth';
 import AssistantHost from '@/components/AssistantHost';
 
 export const metadata = {
+  metadataBase: new URL('https://www.uzaa.co.ke'),
   title: 'Uzaa POS',
   description: 'Point of sale for Kenyan businesses',
   manifest: '/manifest.webmanifest',
