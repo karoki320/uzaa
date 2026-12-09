@@ -76,6 +76,17 @@ export default function Products() {
     setCats(data || []);
   }, []);
   useEffect(() => { loadCats(); }, [loadCats]);
+  // every category in use: the saved list plus any category already on a product (imported, added at the till
+  // or typed before the list existed), so the form always offers what the till shows
+  const allCats = useMemo(() => {
+    const seen = new Map();
+    for (const c of cats) seen.set(c.name.trim().toLowerCase(), { id: c.id, name: c.name.trim() });
+    for (const r of rows || []) {
+      const n = (r.category || '').trim();
+      if (n && !seen.has(n.toLowerCase())) seen.set(n.toLowerCase(), { id: `p:${n}`, name: n });
+    }
+    return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }, [cats, rows]);
 
   // arriving from a scan of an unknown code (Stock page): open "Add" with the barcode filled in
   useEffect(() => {
@@ -95,7 +106,7 @@ export default function Products() {
     if (r.ok && r.data.found) {
       // fill the name only if it is still empty and the barcode has not changed meanwhile
       const d = r.data;
-      const cat = d.category && cats.find((k) => k.name.toLowerCase() === d.category.toLowerCase());
+      const cat = d.category && allCats.find((k) => k.name.toLowerCase() === d.category.toLowerCase());
       setEdit((x) => {
         if (!x || x.id || x.barcode?.trim() !== c || x.name.trim()) return x;
         return {
@@ -159,11 +170,14 @@ export default function Products() {
     let category = (edit.category || '').trim();
     if (category === '__new') {
       category = newCat.trim().slice(0, 60);
-      if (category && !cats.some((c) => c.name.toLowerCase() === category.toLowerCase())) {
+      if (category && !allCats.some((c) => c.name.toLowerCase() === category.toLowerCase())) {
         const { error: ce } = await supabase.from('categories').insert({ business_id: business.id, name: category });
         if (ce && !ce.message.includes('categories_biz_name')) { setBusy(false); return setErr(ce.message); }
       }
       loadCats();
+    } else if (category && !cats.some((c) => c.name.trim().toLowerCase() === category.toLowerCase())) {
+      // a category that was only on products so far: keep it in the list too (best effort)
+      supabase.from('categories').insert({ business_id: business.id, name: category }).then(() => loadCats());
     }
     const unit = (edit.unit || 'pc').trim().toLowerCase().slice(0, 20) || 'pc';
     const payload = {
@@ -303,7 +317,7 @@ export default function Products() {
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="k">In your catalogue</div>
           <div className="big">{rows.length - hidden}</div>
-          <p>{label.toLowerCase()}s on sale{hidden ? `, ${hidden} hidden` : ''}{cats.length ? ` in ${cats.length} categor${cats.length === 1 ? 'y' : 'ies'}` : ''}.</p>
+          <p>{label.toLowerCase()}s on sale{hidden ? `, ${hidden} hidden` : ''}{allCats.length ? ` in ${allCats.length} categor${allCats.length === 1 ? 'y' : 'ies'}` : ''}.</p>
         </div>
         <div className="hero-art" aria-hidden="true">
           <i style={{ height: 40, background: '#85C6C1' }} /><i style={{ height: 58, background: '#A3A2D8' }} /><i style={{ height: 28, background: '#F5CF86' }} />
@@ -428,8 +442,8 @@ export default function Products() {
               <label className="field grow"><span>Category</span>
                 <select className="input" value={edit.category || ''} onChange={set('category')}>
                   <option value="">No category</option>
-                  {edit.category && edit.category !== '__new' && !cats.some((c) => c.name === edit.category) && <option value={edit.category}>{edit.category}</option>}
-                  {cats.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
+                  {edit.category && edit.category !== '__new' && !allCats.some((c) => c.name === edit.category) && <option value={edit.category}>{edit.category}</option>}
+                  {allCats.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
                   <option value="__new">+ New category...</option>
                 </select>
               </label>
